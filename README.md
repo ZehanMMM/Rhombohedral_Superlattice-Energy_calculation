@@ -98,6 +98,27 @@ The valley floor is flat along alpha, varying by less than 0.01 kBT between
 73.4 and 74.6 degrees. That flatness is why the solvers differ by 0.3
 degrees.
 
+### Superlattice and nanocubes tilted together (SI Figure S18C)
+
+`run_cotilt_landscape.py` rotates the 16 nm lattice at its minimum together
+with its nanocubes by theta about an axis perpendicular to B, at azimuth
+psi. The registry is kept, so the vdW and steric terms do not change. The
+common moment direction is re-minimised against the Zeeman, cubic
+anisotropy and dipolar energies. At theta = 0 the cube [111] axis lies
+along B, and g(1, 1.4, 1) of the superlattice lies along B at
+theta = 13.8 degrees.
+
+The energy increases monotonically with theta for every psi, so no tilted
+orientation is a local minimum. At theta = 13.8 degrees and psi = 30
+degrees, the direction of the observed tilt:
+
+| B (T) | K1 (J/m^3) | dipole | dE (kBT per particle) | moment from B (deg) |
+|---|---|---|---|---|
+| 0.5 | -2.0 x 10^4 | 26 neighbours | 0.88 | 2.9 |
+| 0.5 | -1.1 x 10^4 | 26 neighbours | 0.64 | 2.1 |
+| 0.5 | -2.0 x 10^4 | converged | 0.77 | 2.6 |
+| 0.05 | -2.0 x 10^4 | 26 neighbours | 0.30 | 10.1 |
+
 ### Other sizes, parameters frozen at their 16 nm values
 
 | L (nm) | alpha* (deg) | a* (nm) | gap (nm) | measured |
@@ -123,7 +144,8 @@ compare those sizes with the measured range instead.
 | File | Content |
 |---|---|
 | `outputs/.../brush_vdw/R_fitted_repulsion_figure_JACS_B`, `_JACS_C` (.pdf, 600 dpi .tif, .png) | main-text Figure 4B and 4C as printed: (B) energy components against alpha with a and gamma relaxed, (C) total energy against a and alpha, gamma relaxed, with the relaxed a at each alpha (dashed) |
-| `outputs/.../brush_vdw/R_SI_S16_final` (.pdf, .tif, .png) | SI Figure S16: (A) dipolar, vdW, steric and total energies against the nearest surface separation D at alpha = 74.0 degrees; (B) vdW energy against alpha with a and gamma relaxed (as in Figure 4B) and at D = 3.3 nm with gamma = 0 (`S16_vdw_fixed_gap.csv`) |
+| `outputs/.../brush_vdw/R_SI_S18` (.pdf, 600 dpi .tif, .png), single panels `R_SI_S18_A`, `_B`, `_C` | SI Figure S18: (A) dipolar, vdW, steric and total energies against the nearest surface separation D at alpha = 74.0 degrees; (B) vdW energy against alpha with a and gamma relaxed (as in Figure 4B) and at D = 3.3 nm with gamma = 0 (`S16_vdw_fixed_gap.csv`); (C) energy change when the superlattice and its nanocubes are tilted together by theta, moment direction re-minimised (0.5 T, K1 = -2.0 x 10^4 J/m^3, 26 neighbours, psi = 30 degrees; `cotilt_landscape.csv`), with the star at B // g(1, 1.4, 1) |
+| `outputs/.../brush_vdw/R_SI_S16_final` (.pdf, .tif, .png) | panels A and B of the same figure, from its earlier number (SI Figure S16) |
 | `outputs/.../brush_vdw/R_fitted_repulsion_figure_manuscript*`, `_JACS*` | the same Figure 4 as one figure and as separate panels A, B, C |
 | `outputs/.../brush_vdw/R_fitted_repulsion_figure.png` | three-panel diagnostic figure for 16 nm, same layout as main-text Figure 4: (A) lattice, (B) energy components against alpha with a, gamma and the gap relaxed, (C) free E(a, alpha) landscape |
 | `outputs/.../brush_vdw/R_fitted_repulsion_figure_L{18,18.2,19.5,29.6}.png` | the same for the other sizes, parameters frozen |
@@ -151,7 +173,9 @@ python run_repulsion_figure.py           # 16 nm three-panel figure            ~
 python run_repulsion_figure.py --size 18 # likewise 18.2, 19.5, 29.6           ~40 min each
 python run_repulsion_summary_figure.py   # model summary figure                seconds
 python run_repulsion_figure.py --replot --jacs --panels   # Figure 4 panels   seconds
-python run_si_s16_figure.py              # SI Figure S16                       ~1 min
+python run_si_s16_figure.py              # SI Figure S16 (A, B)                ~1 min
+python run_cotilt_landscape.py           # co-tilt energy, SI Figure S18C data ~6 min
+python run_si_s18_figure.py              # SI Figure S18 (A-C)                 ~1 min
 ```
 
 Timings were measured on a shared, fully loaded workstation. Every script
